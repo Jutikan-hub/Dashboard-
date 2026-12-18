@@ -7,608 +7,517 @@
 	<link rel="icon" href="images/favicon.ico" />
 	<title>HKT.HOST | DashBoard</title>
 	<style>
-		@keyframes gl-spin {
-			to {
-				transform: rotate(360deg);
-			}
+		:root {
+			--sky-bg: #eef7ff;
+			--sky-surface: rgba(255, 255, 255, 0.86);
+			--sky-header: rgba(244, 250, 255, 0.88);
+			--sky-line: rgba(14, 116, 144, 0.16);
+			--sky-line2: rgba(2, 132, 199, 0.22);
+			--sky-accent: #0284c7;
+			--sky-accent-deep: #0369a1;
+			--sky-ink: #0f172a;
+			--sky-muted: #475569;
+			--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 		}
+
+		@keyframes gl-spin {
+			to { transform: rotate(360deg); }
+		}
+
+		@keyframes hkt-float {
+			0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+			50% { transform: translate3d(0, -14px, 0) scale(1.03); }
+		}
+
+		@keyframes hkt-rise {
+			from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+			to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+		}
+
+		html, body {
+			background:
+				radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.55), transparent 42%),
+				radial-gradient(circle at 88% 14%, rgba(186, 230, 253, 0.7), transparent 46%),
+				linear-gradient(180deg, #f4faff 0%, var(--sky-bg) 55%, #e3f2fd 100%);
+			color: var(--sky-ink);
+			min-height: 100dvh;
+		}
+
+		.sky-orb {
+			position: fixed;
+			border-radius: 9999px;
+			filter: blur(64px);
+			pointer-events: none;
+			z-index: 0;
+			animation: hkt-float 9s var(--ease-smooth) infinite;
+		}
+
+		.sky-glass {
+			background: var(--sky-surface);
+			backdrop-filter: blur(16px);
+			-webkit-backdrop-filter: blur(16px);
+			border: 1px solid var(--sky-line);
+			box-shadow: 0 18px 45px -20px rgba(2, 132, 199, 0.25);
+		}
+
+		.sky-anim-rise {
+			animation: hkt-rise 0.55s var(--ease-smooth) both;
+		}
+
+		.sky-card-hover {
+			transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth);
+		}
+
+		.sky-card-hover:hover {
+			transform: translateY(-3px);
+			border-color: rgba(2, 132, 199, 0.35);
+			box-shadow: 0 16px 32px -18px rgba(2, 132, 199, 0.35);
+		}
+
+		/* ปรับโทน Tailwind utility เดิมให้เข้ากับธีมฟ้าอ่อนโดยไม่ต้องรื้อ JS */
+		#app-header {
+			background: var(--sky-header) !important;
+			border-color: var(--sky-line) !important;
+			transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+		}
+		#app-main, #app-footer {
+			position: relative;
+			z-index: 1;
+			transition: opacity 0.4s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+		}
+		.bg-header { background-color: rgba(240, 249, 255, 0.96) !important; }
+		.bg-surface { background-color: rgba(255, 255, 255, 0.85) !important; }
+		.border-line, .border-line2 { border-color: var(--sky-line) !important; }
+		.bg-line, .bg-line2 { background-color: var(--sky-line2) !important; }
+		.text-accent { color: var(--sky-accent) !important; }
+		.bg-accent\/10 { background-color: rgba(2, 132, 199, 0.12) !important; }
+		.ring-accent\/20 { --tw-ring-color: rgba(2, 132, 199, 0.25) !important; }
+		.hover\:border-accent:hover { border-color: var(--sky-accent) !important; }
+		.text-zinc-100, .text-white { color: #0f172a !important; }
+		.text-zinc-200, .text-zinc-300 { color: #1e293b !important; }
+		.text-zinc-400 { color: #475569 !important; }
+		.text-zinc-500, .text-zinc-600 { color: #64748b !important; }
+		#login-btn, #role-required-screen a[href*="discord.gg"] { color: #ffffff !important; }
+		#script-btn, #script-copy {
+			background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+			color: #ffffff !important;
+		}
+		#game-list > * { transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth); }
+		#game-list > *:hover { transform: translateY(-3px); }
 
 		#loading {
 			box-sizing: border-box;
-			transition: opacity .3s ease;
+			transition: opacity 0.35s var(--ease-smooth);
 			padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 		}
-
-		@supports (height: 100dvh) {
-			#loading {
-				height: 100dvh;
-			}
-		}
+		@supports (height: 100dvh) { #loading { height: 100dvh; } }
 	</style>
-  <script type="module" crossorigin src="js/index-DEZQL5Dx.js"></script>
-  <link rel="stylesheet" crossorigin href="css/index-DY3vBYql.css">
 
-    <!-- PAYOMBØYZ Master Style & Offline API Injection -->
-    <link rel="stylesheet" href="css/master_styles.css">
-    <script src="js/api.js"></script>
+	<script type="module" crossorigin src="js/index-DEZQL5Dx.js"></script>
+	<link rel="stylesheet" crossorigin href="css/index-DY3vBYql.css">
+	<link rel="stylesheet" href="css/master_styles.css">
+	<script src="js/api.js"></script>
 </head>
 
-<body class="flex min-h-screen flex-col">
+<body class="flex min-h-screen flex-col antialiased">
+	<div class="sky-orb left-[-80px] top-[-60px] h-72 w-72 bg-sky-300/45"></div>
+	<div class="sky-orb right-[-60px] top-[28%] h-80 w-80 bg-cyan-200/45" style="animation-delay:-3s;"></div>
+
+	<!-- Loading Overlay -->
 	<div id="loading"
-		style="position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background-color: #111214; color: #a6abb2;">
-		<div style="font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em; padding-left: 0.25em; color: #e8ecf5;">HKT.HOST</div>
-		<span
-			style="width: 30px; height: 30px; border: 2px solid #33363c; border-top-color: #63d9ac; border-radius: 9999px; animation: gl-spin .8s linear infinite;"></span>
-		<span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;">Loading...</span>
+		style="position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%); color: #0369a1;">
+		<div style="font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.25em; color: #0f172a;">HKT.HOST</div>
+		<span style="width: 32px; height: 32px; border: 3px solid rgba(2,132,199,0.2); border-top-color: #0284c7; border-radius: 9999px; animation: gl-spin .75s linear infinite;"></span>
+		<span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;">Verifying Discord &amp; host role...</span>
 	</div>
+
+	<!-- Discord Role Gate (ต้องล็อกอิน Discord และมี role host ก่อนเข้า Dashboard) -->
+	<section id="hkt-gate" class="relative z-30 flex min-h-dvh w-full items-center justify-center px-4 py-10">
+		<div class="sky-glass sky-anim-rise w-full max-w-md rounded-3xl p-7 text-center sm:p-8">
+			<div class="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-100/80 px-3.5 py-1 text-xs font-bold text-sky-700">
+				<span class="h-2 w-2 rounded-full bg-sky-500 animate-pulse"></span>
+				DISCORD SERVER GUARD
+			</div>
+
+			<h1 class="text-3xl font-extrabold uppercase tracking-[0.22em] text-slate-900">HKT.HOST</h1>
+			<p class="mt-2 text-sm text-slate-600">
+				เชื่อมต่อ Discord Server และต้องมี role <span class="rounded-md bg-sky-100 px-2 py-0.5 font-bold text-sky-700 ring-1 ring-sky-300/60">host</span> เท่านั้นจึงจะเข้า Dashboard ได้
+			</p>
+
+			<!-- สถานะเมื่อไม่ผ่าน role host -->
+			<div id="gate-denied-box" class="mt-5 hidden rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-left text-xs text-rose-700">
+				<div class="font-bold">ไม่พบ role <span class="underline">host</span> ใน Discord Server</div>
+				<p class="mt-1 text-rose-600">บัญชีที่เชื่อมต่อยังไม่มีสิทธิ์เข้าใช้งาน กรุณาติดต่อแอดมินหรือรับ role host แล้วลองใหม่อีกครั้ง</p>
+			</div>
+
+			<div class="mt-6 flex flex-col gap-3">
+				<a href="/backend/auth/discord?required_role=host" id="gate-discord-login"
+					class="sky-card-hover flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#5865F2] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 hover:bg-[#4752c4]">
+					<svg viewBox="0 0 127 96" class="h-4 w-4" fill="currentColor">
+						<path d="M107.7 8A105.1 105.1 0 0 0 81.5 0a72.1 72.1 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72.4 72.4 0 0 0 45.6 0 105.2 105.2 0 0 0 19.4 8C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.9 96a77.7 77.7 0 0 0 6.9-11.3 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.7-2.1a75.6 75.6 0 0 0 64.6 0c.9.7 1.8 1.4 2.7 2.1a68.7 68.7 0 0 1-10.9 5.2A77.1 77.1 0 0 0 94.9 96a105.2 105.2 0 0 0 32.4-15.8c2.6-27.4-4.5-51.2-19.6-72.2ZM42.7 65.5c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Zm42.6 0c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Z" />
+					</svg>
+					<span>เชื่อมต่อ Discord เพื่อตรวจ role host</span>
+				</a>
+
+				<a href="https://discord.gg/bKGugcsyZ" target="_blank" rel="noopener noreferrer"
+					class="sky-card-hover flex w-full items-center justify-center gap-2 rounded-xl border border-sky-200 bg-white/90 px-5 py-3 text-sm font-semibold text-sky-700 hover:bg-sky-50">
+					<i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+					<span>เข้าร่วม Discord Server (discord.gg/bKGugcsyZ)</span>
+				</a>
+			</div>
+
+			<!-- ปุ่มทดสอบ UI สำหรับเช็กโฟลว์ในเบราว์เซอร์ -->
+			<div class="mt-6 border-t border-sky-200/70 pt-4">
+				<p class="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Preview / Local Gate Test</p>
+				<div class="grid grid-cols-2 gap-2">
+					<button type="button" id="gate-demo-host"
+						class="rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-sky-700">
+						จำลองมี role host
+					</button>
+					<button type="button" id="gate-demo-denied"
+						class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-100">
+						จำลองไม่มี role
+					</button>
+				</div>
+			</div>
+		</div>
+	</section>
 
 	<div id="share-screen" class="hidden min-h-screen flex-col"></div>
 
-	<section id="login-screen" class="hidden">
-		<div class="relative min-h-screen w-full overflow-hidden">
-
-			<div class="pointer-events-none absolute inset-0 opacity-[0.4] dot-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_45%,#000,transparent)]"></div>
-
-			<div class="absolute right-4 top-4 z-10 flex items-center rounded-lg bg-white/[0.04] p-0.5 text-[11px] font-bold ring-1 ring-inset ring-line sm:right-6 sm:top-6">
-				<button data-lang="en" class="rounded px-2 py-1 transition-colors">EN</button>
-				<button data-lang="th" class="rounded px-2 py-1 transition-colors">TH</button>
-			</div>
-
-			<div class="relative mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-8 px-6 text-center">
-				<div class="relative">
-				<h1 class="text-3xl font-bold uppercase tracking-[0.25em] sm:text-4xl">HKT.HOST</h1>
-				<p class="mt-3 text-sm text-zinc-500" data-i18n="login.subtitle">Sign in with Discord to continue (host role required)</p>
-			</div>
-			<a href="/backend/auth/discord" id="login-btn"
-				class="relative flex items-center gap-2.5 rounded-lg bg-[#5865F2] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#5865F2]/25 transition-colors hover:bg-[#4752c4]">
-				<svg viewBox="0 0 127 96" class="h-4 w-4" fill="currentColor">
-					<path
-						d="M107.7 8A105.1 105.1 0 0 0 81.5 0a72.1 72.1 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72.4 72.4 0 0 0 45.6 0 105.2 105.2 0 0 0 19.4 8C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.9 96a77.7 77.7 0 0 0 6.9-11.3 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.7-2.1a75.6 75.6 0 0 0 64.6 0c.9.7 1.8 1.4 2.7 2.1a68.7 68.7 0 0 1-10.9 5.2A77.1 77.1 0 0 0 94.9 96a105.2 105.2 0 0 0 32.4-15.8c2.6-27.4-4.5-51.2-19.6-72.2ZM42.7 65.5c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Zm42.6 0c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Z" />
-				</svg>
-				<span data-i18n="login.button">Login with Discord</span>
-			</a>
-			<div class="relative flex w-full max-w-lg flex-col items-center gap-5">
-				<div class="flex w-full items-center gap-3">
-					<span class="h-px flex-1 bg-line2"></span>
-					<span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600" data-i18n="login.community">Community</span>
-					<span class="h-px flex-1 bg-line2"></span>
-				</div>
-				<div class="grid w-full grid-cols-3 gap-3">
-					<div class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-3 py-5 shadow-lg shadow-black/30 ring-1 ring-inset ring-white/5 transition-transform hover:-translate-y-0.5">
-						<span class="grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/20">
-							<i class="fa-solid fa-users text-lg"></i>
-						</span>
-						<div class="text-2xl font-bold tabular-nums text-zinc-100"><span id="member-count">—</span></div>
-						<div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Members</div>
-					</div>
-					<div class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-3 py-5 shadow-lg shadow-black/30 ring-1 ring-inset ring-white/5 transition-transform hover:-translate-y-0.5">
-						<span class="grid h-11 w-11 place-items-center rounded-xl bg-sky-500/10 text-sky-400 ring-1 ring-sky-500/20">
-							<i class="fa-solid fa-cubes text-lg"></i>
-						</span>
-						<div class="text-2xl font-bold tabular-nums text-zinc-100"><span id="accounts-count">—</span></div>
-						<div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Accounts</div>
-					</div>
-					<div class="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white/[0.02] px-3 py-5 shadow-lg shadow-black/30 ring-1 ring-inset ring-white/5 transition-transform hover:-translate-y-0.5">
-						<span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
-							<i class="fa-solid fa-tower-broadcast text-lg"></i>
-						</span>
-						<div class="text-2xl font-bold tabular-nums text-zinc-100"><span id="online-count">—</span></div>
-						<div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Online</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	</section>
-
+	<!-- Fallback screens เดิม (เก็บโครงสร้างไว้ให้ JS อ้างอิงได้) -->
+	<section id="login-screen" class="hidden"></section>
 	<section id="role-required-screen" class="hidden">
 		<div class="relative min-h-screen w-full overflow-hidden">
-
-			<div class="pointer-events-none absolute inset-0 opacity-[0.4] dot-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_45%,#000,transparent)]"></div>
-
-			<div class="absolute right-4 top-4 z-10 flex items-center rounded-lg bg-white/[0.04] p-0.5 text-[11px] font-bold ring-1 ring-inset ring-line sm:right-6 sm:top-6">
-				<button data-lang="en" class="rounded px-2 py-1 transition-colors">EN</button>
-				<button data-lang="th" class="rounded px-2 py-1 transition-colors">TH</button>
-			</div>
-
 			<div class="relative mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 px-6 py-12 text-center">
-
-				<div>
-					<h1 class="text-xl font-bold text-zinc-100" data-i18n="role.title">Host role required</h1>
-					<p class="mt-2 text-sm leading-relaxed text-zinc-500" data-i18n="role.subtitle">Only members with the host Discord role can log in to this dashboard.</p>
-				</div>
-
-				<div class="w-full rounded-2xl border border-line bg-white/[0.02] p-5 text-left shadow-lg shadow-black/30 ring-1 ring-inset ring-white/5">
-					<div class="mb-4 flex items-center gap-3">
-						<span class="h-px flex-1 bg-line2"></span>
-						<span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600" data-i18n="role.howTo">How to get access</span>
-						<span class="h-px flex-1 bg-line2"></span>
-					</div>
-					<ol class="flex flex-col gap-3.5">
-						<li class="flex items-start gap-3">
-							<span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-accent/10 text-[11px] font-bold text-accent ring-1 ring-accent/20">1</span>
-							<span class="pt-0.5 text-[13px] leading-snug text-zinc-400" data-i18n="role.step1">Join our Discord server</span>
-						</li>
-						<li class="flex items-start gap-3">
-							<span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-accent/10 text-[11px] font-bold text-accent ring-1 ring-accent/20">2</span>
-							<span class="pt-0.5 text-[13px] leading-snug text-zinc-400">
-								<span data-i18n="role.step2">Get the role</span>
-								<span id="role-name-chip" class="ml-1 inline-flex rounded-md bg-amber-500/10 px-1.5 py-0.5 align-middle text-[11px] font-bold text-amber-400 ring-1 ring-inset ring-amber-500/20">host</span>
-							</span>
-						</li>
-						<li class="flex items-start gap-3">
-							<span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-accent/10 text-[11px] font-bold text-accent ring-1 ring-accent/20">3</span>
-							<span class="pt-0.5 text-[13px] leading-snug text-zinc-400" data-i18n="role.step3">Come back here — access unlocks automatically</span>
-						</li>
-					</ol>
-				</div>
-
-				<div class="flex w-full flex-col items-center gap-3">
+				<div class="sky-glass w-full rounded-3xl p-7">
+					<h1 class="text-xl font-bold text-slate-900" data-i18n="role.title">Host role required</h1>
+					<p class="mt-2 text-sm text-slate-600" data-i18n="role.subtitle">Only members with the host Discord role can log in to this dashboard.</p>
+					<span id="role-name-chip" class="mt-3 inline-flex rounded-md bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-700">host</span>
 					<a href="https://discord.gg/bKGugcsyZ" target="_blank" rel="noopener noreferrer"
-						class="flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#5865F2] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#5865F2]/25 transition-colors hover:bg-[#4752c4]">
-						<svg viewBox="0 0 127 96" class="h-4 w-4" fill="currentColor">
-							<path
-								d="M107.7 8A105.1 105.1 0 0 0 81.5 0a72.1 72.1 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72.4 72.4 0 0 0 45.6 0 105.2 105.2 0 0 0 19.4 8C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.9 96a77.7 77.7 0 0 0 6.9-11.3 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.7-2.1a75.6 75.6 0 0 0 64.6 0c.9.7 1.8 1.4 2.7 2.1a68.7 68.7 0 0 1-10.9 5.2A77.1 77.1 0 0 0 94.9 96a105.2 105.2 0 0 0 32.4-15.8c2.6-27.4-4.5-51.2-19.6-72.2ZM42.7 65.5c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Zm42.6 0c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Z" />
-						</svg>
+						class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#5865F2] px-6 py-3 text-sm font-semibold text-white hover:bg-[#4752c4]">
 						<span data-i18n="role.joinDiscord">Open Discord</span>
 					</a>
-					<p class="flex items-center gap-2 text-xs text-zinc-600">
-						<span class="relative flex h-1.5 w-1.5">
-							<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
-							<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent"></span>
-						</span>
-						<span data-i18n="role.autoChecking">Checking automatically…</span>
-					</p>
-				</div>
-
-				<button id="role-signout-btn"
-					class="mt-2 flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:bg-rose-500/10 hover:text-rose-400">
-					<i class="fa-solid fa-right-from-bracket text-[10px]"></i>
-					<span data-i18n="role.signOut">Sign out</span>
-				</button>
-			</div>
-		</div>
-	</section>
-
-	<section id="offline-screen" class="hidden">
-		<div class="relative min-h-screen w-full overflow-hidden">
-
-			<div class="pointer-events-none absolute inset-0 opacity-[0.4] dot-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_45%,#000,transparent)]"></div>
-
-			<div class="absolute right-4 top-4 z-10 flex items-center rounded-lg bg-white/[0.04] p-0.5 text-[11px] font-bold ring-1 ring-inset ring-line sm:right-6 sm:top-6">
-				<button data-lang="en" class="rounded px-2 py-1 transition-colors">EN</button>
-				<button data-lang="th" class="rounded px-2 py-1 transition-colors">TH</button>
-			</div>
-
-			<div class="relative mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 px-6 py-12 text-center">
-
-				<div>
-					<h1 class="text-xl font-bold text-zinc-100" data-i18n="offline.title">Can't reach the server</h1>
-					<p class="mt-2 text-sm leading-relaxed text-zinc-500" data-i18n="offline.subtitle">The page loaded, but the server isn't responding right now.</p>
-				</div>
-
-				<div class="w-full rounded-2xl border border-line bg-white/[0.02] p-5 text-left shadow-lg shadow-black/30 ring-1 ring-inset ring-white/5">
-					<div class="mb-4 flex items-center gap-3">
-						<span class="h-px flex-1 bg-line2"></span>
-						<span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600" data-i18n="offline.whatToDo">What you can do</span>
-						<span class="h-px flex-1 bg-line2"></span>
-					</div>
-					<ul class="flex flex-col gap-3.5">
-						<li class="flex items-start gap-3">
-							<span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20"><i class="fa-solid fa-wifi text-[10px]"></i></span>
-							<span class="pt-0.5 text-[13px] leading-snug text-zinc-400" data-i18n="offline.tip1">Check your internet connection</span>
-						</li>
-						<li class="flex items-start gap-3">
-							<span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20"><i class="fa-solid fa-clock-rotate-left text-[10px]"></i></span>
-							<span class="pt-0.5 text-[13px] leading-snug text-zinc-400" data-i18n="offline.tip2">The server may be restarting — this usually clears in a moment</span>
-						</li>
-						<li class="flex items-start gap-3">
-							<span class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20"><i class="fa-solid fa-heart-pulse text-[10px]"></i></span>
-							<span class="pt-0.5 text-[13px] leading-snug text-zinc-400">
-								<span data-i18n="offline.tip3">Check live status at</span>
-								<a href="https://ducky.hyperping.app" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-300 transition-colors hover:text-emerald-200">ducky.hyperping.app</a>
-							</span>
-						</li>
-					</ul>
-				</div>
-
-				<div class="flex w-full flex-col items-center gap-3">
-					<button id="offline-retry-btn"
-						class="flex w-full items-center justify-center gap-2.5 rounded-lg border border-line2 bg-white/5 px-6 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-accent/40 hover:bg-white/[0.08] hover:text-white disabled:opacity-60">
-						<i class="fa-solid fa-rotate-right text-xs"></i>
-						<span data-i18n="offline.retry">Try again</span>
-					</button>
-					<p class="flex items-center gap-2 text-xs text-zinc-600">
-						<span class="relative flex h-1.5 w-1.5">
-							<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span>
-							<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-400"></span>
-						</span>
-						<span data-i18n="offline.autoRetry">Reconnecting automatically…</span>
-					</p>
+					<button id="role-signout-btn" class="mt-3 text-xs font-semibold text-rose-600 hover:underline">Sign out</button>
 				</div>
 			</div>
 		</div>
 	</section>
+	<section id="offline-screen" class="hidden"></section>
 
-	<header id="app-header" class="invisible sticky top-0 z-40 border-b border-line bg-header/95 backdrop-blur">
+	<header id="app-header" class="invisible sticky top-0 z-40 border-b border-line backdrop-blur-xl">
 		<div class="mx-auto flex max-w-[1800px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
 			<a href="/" class="group flex min-w-0 items-center gap-2.5">
-				<span
-					class="whitespace-nowrap text-sm font-bold uppercase tracking-[0.2em] text-zinc-100">HKT.HOST</span>
+				<span class="whitespace-nowrap text-sm font-extrabold uppercase tracking-[0.2em] text-sky-950">HKT.HOST</span>
 				<span id="hdr-game-wrap" class="hidden min-w-0 items-center gap-2.5 max-sm:hidden sm:flex">
 					<span class="h-4 w-px shrink-0 bg-line2"></span>
-					<span id="hdr-game" class="max-w-[160px] truncate text-sm font-medium text-zinc-400"></span>
+					<span id="hdr-game" class="max-w-[160px] truncate text-sm font-medium text-sky-700"></span>
 				</span>
 			</a>
 			<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
 				<div id="hdr-right" class="hidden items-center">
 					<a href="/" data-i18n-title="header.back" title="Back"
-						class="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100"><i
-							class="fa-solid fa-arrow-left text-sm"></i></a>
+						class="grid h-8 w-8 place-items-center rounded-lg text-sky-700 transition-colors hover:bg-sky-100"><i class="fa-solid fa-arrow-left text-sm"></i></a>
 				</div>
 				<button id="script-btn"
-					class="hidden items-center gap-2 rounded-lg bg-[#f3f4f5] px-3 py-1.5 text-xs font-bold text-[#151719] transition-colors hover:bg-white"><i
-						class="fa-solid fa-code text-xs"></i><span class="hidden sm:inline" data-i18n="header.getScript">Get Script</span></button>
+					class="sky-card-hover hidden items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-bold shadow-sm">
+					<i class="fa-solid fa-code text-xs"></i><span class="hidden sm:inline" data-i18n="header.getScript">Get Script</span>
+				</button>
 				<div id="tools-menu" class="relative hidden">
 					<button id="tools-btn" type="button"
-						class="group flex items-center gap-2 rounded-lg bg-surface px-3 py-1.5 text-xs font-bold text-zinc-200 ring-1 ring-inset ring-line transition-colors hover:bg-white/[0.08] hover:text-zinc-100">
-						<i class="fa-solid fa-toolbox text-xs"></i><span class="hidden sm:inline" data-i18n="header.tools">Tools</span><i id="tools-chevron" class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform"></i>
+						class="flex items-center gap-2 rounded-xl bg-white/90 px-3 py-1.5 text-xs font-bold text-sky-900 ring-1 ring-inset ring-sky-200 transition-colors hover:bg-sky-50">
+						<i class="fa-solid fa-toolbox text-xs text-sky-600"></i><span class="hidden sm:inline" data-i18n="header.tools">Tools</span><i id="tools-chevron" class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform"></i>
 					</button>
 					<div id="tools-dropdown"
-						class="absolute right-0 top-full z-30 mt-2 hidden w-60 overflow-hidden rounded-xl border border-line bg-header shadow-2xl shadow-black/60 ring-1 ring-inset ring-white/5">
-						<div class="px-3 pb-1.5 pt-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-500" data-i18n="header.tools">Tools</div>
+						class="absolute right-0 top-full z-30 mt-2 hidden w-60 overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-xl">
+						<div class="px-3 pb-1.5 pt-3 text-[10px] font-semibold uppercase tracking-wider text-sky-600" data-i18n="header.tools">Tools</div>
 						<div class="flex flex-col gap-0.5 px-1.5 pb-1.5">
-							<a id="tool-solver-on" href="/solver" data-tool="solver"
-								class="relative hidden w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-zinc-100">
-								<span data-tool-bar class="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-accent"></span>
-								<span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-violet-500/10 text-violet-300 ring-1 ring-inset ring-violet-500/20"><i class="fa-solid fa-robot text-xs"></i></span>
-								<span data-i18n="header.solver">Solver</span></a>
-							<div id="tool-solver-off" aria-disabled="true"
-								class="flex w-full cursor-not-allowed select-none items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-zinc-600">
-								<span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/[0.03] text-zinc-600 ring-1 ring-inset ring-white/5"><i class="fa-solid fa-robot text-xs"></i></span>
+							<a id="tool-solver-on" href="/solver" data-tool="solver" class="relative hidden w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-sky-50">
+								<span data-tool-bar class="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-sky-500"></span>
+								<span class="grid h-7 w-7 place-items-center rounded-lg bg-sky-100 text-sky-600"><i class="fa-solid fa-robot text-xs"></i></span>
 								<span data-i18n="header.solver">Solver</span>
-								<span class="ml-auto inline-flex items-center gap-1 rounded-full bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-zinc-500"><i class="fa-solid fa-lock text-[8px]"></i><span data-i18n="header.toolOff">Closed</span></span></div>
-							<a id="tool-gj-on" href="/group-join" data-tool="group-join"
-								class="relative hidden w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-zinc-100">
-								<span data-tool-bar class="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-accent"></span>
-								<span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-300 ring-1 ring-inset ring-emerald-500/20"><i class="fa-solid fa-user-group text-xs"></i></span>
-								<span data-i18n="header.groupJoin">Group Join</span></a>
-							<div id="tool-gj-off" aria-disabled="true"
-								class="hidden w-full cursor-not-allowed select-none items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-zinc-600">
-								<span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/[0.03] text-zinc-600 ring-1 ring-inset ring-white/5"><i class="fa-solid fa-user-group text-xs"></i></span>
+							</a>
+							<div id="tool-solver-off" aria-disabled="true" class="flex w-full cursor-not-allowed items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-400">
+								<span class="grid h-7 w-7 place-items-center rounded-lg bg-slate-100"><i class="fa-solid fa-robot text-xs"></i></span>
+								<span data-i18n="header.solver">Solver</span>
+								<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[10px]"><span data-i18n="header.toolOff">Closed</span></span>
+							</div>
+							<a id="tool-gj-on" href="/group-join" data-tool="group-join" class="relative hidden w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-sky-50">
+								<span data-tool-bar class="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-sky-500"></span>
+								<span class="grid h-7 w-7 place-items-center rounded-lg bg-cyan-100 text-cyan-600"><i class="fa-solid fa-user-group text-xs"></i></span>
 								<span data-i18n="header.groupJoin">Group Join</span>
-								<span class="ml-auto inline-flex items-center gap-1 rounded-full bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-zinc-500"><i class="fa-solid fa-lock text-[8px]"></i><span data-i18n="header.toolOff">Closed</span></span></div>
+							</a>
+							<div id="tool-gj-off" aria-disabled="true" class="hidden w-full cursor-not-allowed items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-400">
+								<span class="grid h-7 w-7 place-items-center rounded-lg bg-slate-100"><i class="fa-solid fa-user-group text-xs"></i></span>
+								<span data-i18n="header.groupJoin">Group Join</span>
+								<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[10px]"><span data-i18n="header.toolOff">Closed</span></span>
+							</div>
 						</div>
 					</div>
-				</div>				<div class="hidden items-center gap-0.5 sm:flex">
+				</div>
+				<div class="hidden items-center gap-0.5 sm:flex">
 					<a href="https://discord.gg/bKGugcsyZ" target="_blank" rel="noopener noreferrer" title="Discord"
-						class="grid h-8 w-8 place-items-center rounded-lg text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-zinc-100">
+						class="grid h-8 w-8 place-items-center rounded-lg text-sky-700 transition-colors hover:bg-sky-100">
 						<svg viewBox="0 0 127 96" class="h-4 w-4" fill="currentColor">
-							<path
-								d="M107.7 8A105.1 105.1 0 0 0 81.5 0a72.1 72.1 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72.4 72.4 0 0 0 45.6 0 105.2 105.2 0 0 0 19.4 8C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.9 96a77.7 77.7 0 0 0 6.9-11.3 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.7-2.1a75.6 75.6 0 0 0 64.6 0c.9.7 1.8 1.4 2.7 2.1a68.7 68.7 0 0 1-10.9 5.2A77.1 77.1 0 0 0 94.9 96a105.2 105.2 0 0 0 32.4-15.8c2.6-27.4-4.5-51.2-19.6-72.2ZM42.7 65.5c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Zm42.6 0c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Z" />
+							<path d="M107.7 8A105.1 105.1 0 0 0 81.5 0a72.1 72.1 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72.4 72.4 0 0 0 45.6 0 105.2 105.2 0 0 0 19.4 8C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.9 96a77.7 77.7 0 0 0 6.9-11.3 68.4 68.4 0 0 1-10.9-5.2c.9-.7 1.8-1.4 2.7-2.1a75.6 75.6 0 0 0 64.6 0c.9.7 1.8 1.4 2.7 2.1a68.7 68.7 0 0 1-10.9 5.2A77.1 77.1 0 0 0 94.9 96a105.2 105.2 0 0 0 32.4-15.8c2.6-27.4-4.5-51.2-19.6-72.2ZM42.7 65.5c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Zm42.6 0c-6.3 0-11.5-5.8-11.5-13s5.1-13 11.5-13 11.6 5.9 11.5 13c0 7.2-5.1 13-11.5 13Z" />
 						</svg>
 					</a>
 					<a href="https://ducky.hyperping.app" target="_blank" rel="noopener noreferrer" title="Status"
-						class="grid h-8 w-8 place-items-center rounded-lg text-emerald-400/80 transition-colors hover:bg-emerald-500/15 hover:text-emerald-300">
+						class="grid h-8 w-8 place-items-center rounded-lg text-sky-600 transition-colors hover:bg-sky-100">
 						<i class="fa-solid fa-heart-pulse text-sm"></i>
 					</a>
 				</div>
 				<span class="hidden h-5 w-px bg-line sm:block"></span>
-				<div id="lang-toggle" class="hidden items-center gap-1 text-[11px] font-bold sm:flex">
-					<button data-lang="en" class="rounded px-2 py-1 transition-colors">EN</button>
-					<button data-lang="th" class="rounded px-2 py-1 transition-colors">TH</button>
+				<div id="lang-toggle" class="hidden items-center gap-1 rounded-lg bg-sky-100/80 p-0.5 text-[11px] font-bold sm:flex">
+					<button data-lang="en" class="rounded-md px-2 py-1 transition-colors">EN</button>
+					<button data-lang="th" class="rounded-md px-2 py-1 transition-colors">TH</button>
 				</div>
-				<div id="hdr-auth" class="flex items-center gap-2"></div>
+				<div id="hdr-auth" class="flex items-center gap-2">
+					<span id="hkt-user-badge" class="hidden items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3 py-1 text-xs font-semibold text-sky-900">
+						<span id="hkt-user-name">host_user</span>
+						<span class="rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-sky-700">host</span>
+					</span>
+					<button id="hkt-logout-btn" type="button" class="hidden rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:bg-rose-50 hover:text-rose-600">ออก</button>
+				</div>
 			</div>
 		</div>
 	</header>
 
 	<main id="app-main" class="invisible mx-auto w-full max-w-[1800px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
-								<section id="game-screen" class="relative hidden">
-			<div class="page-backdrop"></div>
-
+		<section id="game-screen" class="relative hidden">
 			<div class="relative z-10">
-								<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+				<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
 					<div class="flex items-center gap-2.5">
-						<span class="grid h-8 w-8 place-items-center rounded-lg bg-accent/10 text-accent"><i class="fa-solid fa-gamepad text-sm"></i></span>
-						<h1 class="text-lg font-bold" data-i18n="games.title">Select Game</h1>
-						<span id="game-count" class="rounded-md border border-line bg-surface px-2.5 py-1 text-xs font-medium text-zinc-400">0 Games</span>
+						<span class="grid h-9 w-9 place-items-center rounded-xl bg-sky-500/15 text-sky-600 ring-1 ring-sky-400/30"><i class="fa-solid fa-gamepad text-sm"></i></span>
+						<h1 class="text-lg font-bold text-slate-900" data-i18n="games.title">Select Game</h1>
+						<span id="game-count" class="rounded-full border border-sky-200 bg-white/90 px-3 py-1 text-xs font-semibold text-sky-700">0 Games</span>
 					</div>
 					<div class="flex flex-1 items-center justify-end gap-2">
 						<div class="relative min-w-0 flex-1 sm:max-w-72 sm:flex-none">
-							<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
-							<input id="game-search" type="search" autocomplete="off" data-i18n-ph="games.search" placeholder="Search games..." data-i18n-aria="games.search" aria-label="Search games" class="w-full rounded-lg border border-line bg-surface py-2 pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-zinc-500 focus:border-accent sm:w-72">
+							<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sky-500"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
+							<input id="game-search" type="search" autocomplete="off" data-i18n-ph="games.search" placeholder="Search games..." data-i18n-aria="games.search" aria-label="Search games" class="w-full rounded-xl border border-sky-200 bg-white/90 py-2 pl-9 pr-3 text-sm text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 sm:w-72">
 						</div>
 					</div>
 				</div>
 
 				<div id="game-filters" class="mb-5 flex flex-wrap items-center gap-2"></div>
-
 				<div id="game-list" class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4"></div>
 			</div>
 		</section>
 
 		<div id="bf-screen" class="hidden"></div>
-
 		<div id="exp-screen" class="hidden"></div>
-
 		<div id="mm2-screen" class="hidden"></div>
-
 		<div id="blockspin-screen" class="hidden"></div>
-
 		<div id="mnh-screen" class="hidden"></div>
-
 		<div id="drivingempire-screen" class="hidden"></div>
-
 		<div id="animecardfarm-screen" class="hidden"></div>
-
 		<div id="forest-screen" class="hidden"></div>
-
 		<div id="hs-screen" class="hidden"></div>
-
 		<div id="aotr-screen" class="hidden"></div>
-
 		<div id="fisch-screen" class="hidden"></div>
-
 		<div id="rollanime-screen" class="hidden"></div>
-
 		<div id="astd-screen" class="hidden"></div>
-
 		<div id="animedice-screen" class="hidden"></div>
-
 		<div id="rideapet-screen" class="hidden"></div>
-
 		<div id="stealanegg-screen" class="hidden"></div>
-
-	<div id="ao-screen" class="hidden"></div>
-
+		<div id="ao-screen" class="hidden"></div>
 		<div id="dqr-screen" class="hidden"></div>
-
 		<div id="slayers2-screen" class="hidden"></div>
-
 		<div id="animezero-screen" class="hidden"></div>
 		<div id="animeadventures-screen" class="hidden"></div>
-	<div id="myanimemine-screen" class="hidden"></div>
+		<div id="myanimemine-screen" class="hidden"></div>
 		<div id="tapsimreborn-screen" class="hidden"></div>
 		<div id="cameramantd-screen" class="hidden"></div>
 		<div id="volleyballlegends-screen" class="hidden"></div>
 		<div id="animepixellegends-screen" class="hidden"></div>
-
 		<div id="admin-screen" class="hidden"></div>
 		<div id="solver-screen" class="hidden"></div>
 		<div id="groupjoin-screen" class="hidden"></div>
 		<div id="points-screen" class="hidden"></div>
 
 		<div id="dashboard-screen" class="hidden">
-			<div class="page-backdrop"></div>
-			<div id="empty-state"
-				class="hidden flex-col items-center justify-center gap-4 py-28 text-center">
-				<span class="grid h-16 w-16 place-items-center rounded-2xl bg-white/[0.03] text-zinc-600 ring-1 ring-inset ring-white/5"><i class="fa-regular fa-folder-open text-2xl"></i></span>
+			<div id="empty-state" class="hidden flex-col items-center justify-center gap-4 py-28 text-center">
+				<span class="grid h-16 w-16 place-items-center rounded-2xl bg-sky-100 text-sky-600"><i class="fa-regular fa-folder-open text-2xl"></i></span>
 				<div>
-					<p class="text-sm font-semibold text-zinc-300">No player data yet</p>
-					<p class="mt-1.5 text-xs text-zinc-600">Run the script in-game to start syncing your accounts.</p>
+					<p class="text-sm font-semibold text-slate-800">No player data yet</p>
+					<p class="mt-1.5 text-xs text-slate-500">Run the script in-game to start syncing your accounts.</p>
 				</div>
 			</div>
-
 			<section id="inventory-section">
 				<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
 					<div>
-						<h2 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500" data-i18n="sec.inventory">Inventory</h2>
-						<p id="inv-subtitle" class="mt-1 text-lg font-bold">0 <span
-								class="text-sm font-normal text-zinc-500" data-i18n="inv.items">items</span></p>
+						<h2 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-600" data-i18n="sec.inventory">Inventory</h2>
+						<p id="inv-subtitle" class="mt-1 text-lg font-bold text-slate-900">0 <span class="text-sm font-normal text-slate-500" data-i18n="inv.items">items</span></p>
 					</div>
 					<div class="flex items-center gap-2">
-						<div id="inv-view-toggle" class="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-line bg-surface p-1">
-							<button data-view="compact" title="Hide images" class="grid h-7 w-8 place-items-center rounded-md text-zinc-500 transition-colors hover:text-zinc-300"><i class="fa-solid fa-grip text-xs"></i></button>
-							<button data-view="full" title="Show images" class="grid h-7 w-8 place-items-center rounded-md bg-white/10 text-zinc-100 ring-1 ring-white/10 transition-colors"><i class="fa-solid fa-table-cells-large text-xs"></i></button>
+						<div id="inv-view-toggle" class="inline-flex shrink-0 items-center gap-0.5 rounded-xl border border-sky-200 bg-white/90 p-1">
+							<button data-view="compact" title="Hide images" class="grid h-7 w-8 place-items-center rounded-md text-slate-500"><i class="fa-solid fa-grip text-xs"></i></button>
+							<button data-view="full" title="Show images" class="grid h-7 w-8 place-items-center rounded-md bg-sky-100 text-sky-700"><i class="fa-solid fa-table-cells-large text-xs"></i></button>
 						</div>
 						<div id="inv-sort-mount" class="shrink-0"></div>
-						<div class="relative min-w-0 flex-1 sm:flex-none">
-							<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600"><i
-									class="fa-solid fa-magnifying-glass text-xs"></i></span>
-							<input id="inv-search" placeholder="Search..." data-i18n-ph="common.search"
-								class="w-full min-w-0 rounded-lg border border-line bg-surface py-1.5 pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-zinc-600 focus:border-accent sm:w-56" />
-						</div>
+						<input id="inv-search" placeholder="Search..." data-i18n-ph="common.search" class="w-44 rounded-xl border border-sky-200 bg-white/90 px-3 py-1.5 text-sm outline-none focus:border-sky-500 sm:w-56" />
 					</div>
 				</div>
-
-				<div id="inv-tabs" class="tabs-x mb-5 flex gap-6 border-b border-line"></div>
-
+				<div id="inv-tabs" class="tabs-x mb-5 flex gap-6 border-b border-sky-200"></div>
 				<div id="inv-grid" class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3"></div>
-				<div id="inv-footer" class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs text-zinc-500"></div>
+				<div id="inv-footer" class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sky-200 pt-4 text-xs text-slate-500"></div>
 			</section>
-
-			<hr id="section-divider" class="my-12 border-line" />
-
+			<hr id="section-divider" class="my-12 border-sky-200" />
 			<section id="machines-section">
 				<div class="mb-4 flex items-center gap-2.5">
-					<h2 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500" data-i18n="sec.machines">Machines</h2>
-					<span id="machines-sub" class="text-xs text-zinc-500"></span>
-					<button id="machines-toggle" title="Hide / Show" class="ml-auto grid h-8 w-8 place-items-center rounded-lg text-zinc-600 transition-colors hover:bg-white/5 hover:text-zinc-300">
-						<i class="fa-solid fa-eye"></i>
-					</button>
+					<h2 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-600" data-i18n="sec.machines">Machines</h2>
+					<span id="machines-sub" class="text-xs text-slate-500"></span>
+					<button id="machines-toggle" class="ml-auto grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-sky-100"><i class="fa-solid fa-eye"></i></button>
 				</div>
 				<div id="machines-grid" class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3"></div>
 			</section>
-
-			<hr id="section-divider2" class="my-12 border-line" />
-
+			<hr id="section-divider2" class="my-12 border-sky-200" />
 			<section id="accounts-section">
-				<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-					<h2 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500" data-i18n="sec.accounts">Accounts</h2>
-					<div class="flex flex-1 items-center justify-end gap-3">
-						<div class="relative min-w-0 flex-1 sm:max-w-56 sm:flex-none">
-							<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600"><i
-									class="fa-solid fa-magnifying-glass text-xs"></i></span>
-							<input id="acc-search" placeholder="Search accounts..." data-i18n-ph="acc.searchAccounts"
-								class="w-full rounded-lg border border-line bg-surface py-1.5 pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-zinc-600 focus:border-accent sm:w-56" />
-						</div>
-						<div id="garden-filters" class="contents"></div>
-					</div>
-				</div>
 				<div id="acc-worlds" class="mb-3 flex flex-wrap items-center gap-2"></div>
-				<div id="acc-tabs" class="tabs-x mb-4 flex flex-wrap items-center gap-5 border-b border-line"></div>
+				<div id="acc-tabs" class="tabs-x mb-4 flex flex-wrap items-center gap-5 border-b border-sky-200"></div>
 				<div class="overflow-x-auto">
 					<table class="w-full min-w-[980px] border-separate border-spacing-y-2 text-sm">
-						<thead id="acc-thead">
-							<tr class="text-left text-[10px] uppercase tracking-[0.1em] text-zinc-600">
-								<th data-sort="status"
-									class="cursor-pointer select-none whitespace-nowrap pb-2 pl-4 pr-5 font-semibold transition-colors hover:text-zinc-300"><i
-										class="fa-solid fa-signal mr-1.5 opacity-60"></i><span data-i18n="acc.status">Status</span><i data-sort-icon="status"
-										class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></th>
-								<th class="whitespace-nowrap pb-2 pr-5 font-semibold"><i class="fa-solid fa-desktop mr-1.5 opacity-60"></i><span data-i18n="acc.pc">PC</span></th>
-								<th class="whitespace-nowrap pb-2 pr-5 font-semibold"><i
-										class="fa-solid fa-user mr-1.5 opacity-60"></i><span data-i18n="acc.account">Account</span></th>
-								<th data-sort="sheckles"
-									class="cursor-pointer select-none whitespace-nowrap pb-2 pr-5 text-center font-semibold transition-colors hover:text-zinc-300"><i
-										class="fa-solid fa-coins mr-1.5 opacity-60"></i><span data-i18n="garden.sheckles">Sheckles</span><i data-sort-icon="sheckles"
-										class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></th>
-								<th class="whitespace-nowrap pb-2 pr-5 text-center font-semibold"><span
-										data-sort="plants"
-										class="cursor-pointer select-none transition-colors hover:text-zinc-300"><i
-											class="fa-solid fa-leaf mr-1.5 opacity-60"></i><span data-i18n="garden.plants">Plants</span><i data-sort-icon="plants"
-											class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></span><span
-										class="mx-2.5 inline-block h-3 w-px align-middle bg-current opacity-25"></span><span
-										data-sort="crops"
-										class="cursor-pointer select-none transition-colors hover:text-zinc-300"><i
-											class="fa-solid fa-apple-whole mr-1.5 opacity-60"></i><span data-i18n="garden.crops">Crops</span><i data-sort-icon="crops"
-											class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></span></th>
-								<th class="whitespace-nowrap pb-2 pr-5 text-center font-semibold"><span
-										data-sort="pets"
-										class="cursor-pointer select-none transition-colors hover:text-zinc-300"><i
-											class="fa-solid fa-paw mr-1.5 opacity-60"></i><span data-i18n="garden.pets">Pets</span><i data-sort-icon="pets"
-											class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></span><span
-										class="mx-2.5 inline-block h-3 w-px align-middle bg-current opacity-25"></span><span
-										data-sort="equipped" title="Pets Equipped"
-										class="cursor-pointer select-none transition-colors hover:text-zinc-300"><i
-											class="fa-solid fa-shield-cat mr-1.5 opacity-60"></i>P/E<i data-sort-icon="equipped"
-											class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></span></th>
-								<th class="whitespace-nowrap pb-2 pr-4 text-center font-semibold"><span
-										data-sort="seeds"
-										class="cursor-pointer select-none transition-colors hover:text-zinc-300"><i
-											class="fa-solid fa-seedling mr-1.5 opacity-60"></i><span data-i18n="garden.seeds">Seeds</span><i data-sort-icon="seeds"
-											class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></span><span
-										class="mx-2.5 inline-block h-3 w-px align-middle bg-current opacity-25"></span><span
-										data-sort="gear"
-										class="cursor-pointer select-none transition-colors hover:text-zinc-300"><i
-											class="fa-solid fa-wrench mr-1.5 opacity-60"></i><span data-i18n="garden.gears">Gears</span><i data-sort-icon="gear"
-											class="fa-solid fa-sort ml-1 text-[10px] opacity-40"></i></span></th>
-							</tr>
-						</thead>
+						<thead id="acc-thead"></thead>
 						<tbody id="acc-tbody"></tbody>
 					</table>
 				</div>
-				<div id="acc-footer"
-					class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs text-zinc-500">
-				</div>
+				<div id="acc-footer" class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-sky-200 pt-4 text-xs text-slate-500"></div>
 			</section>
 		</div>
 	</main>
 
-	<footer id="app-footer" class="invisible border-t border-line py-6 text-center text-xs text-zinc-600">
-		© Dashboard <span class="mx-1.5 text-zinc-700">|</span> <span data-i18n="footer.madeBy">Made by</span> <a href="https://discord.gg/bKGugcsyZ" target="_blank" rel="noopener noreferrer"
-			class="font-semibold text-zinc-400 transition-colors hover:text-accent hover:underline">HKT.HOST</a>
-		<span class="mx-1.5 text-zinc-700">|</span> <span id="footer-uptime" class="whitespace-nowrap"></span>
-		<span class="mx-1.5 text-zinc-700">|</span> <span id="footer-online" class="whitespace-nowrap"></span>
+	<footer id="app-footer" class="invisible border-t border-line py-6 text-center text-xs text-slate-500">
+		© Dashboard <span class="mx-1.5">|</span> <span data-i18n="footer.madeBy">Made by</span>
+		<a href="https://discord.gg/bKGugcsyZ" target="_blank" rel="noopener noreferrer" class="font-semibold text-sky-700 hover:underline">HKT.HOST</a>
+		<span class="mx-1.5">|</span> <span id="footer-uptime"></span>
+		<span class="mx-1.5">|</span> <span id="footer-online"></span>
 	</footer>
 
-	<div id="confirm-modal"
-		class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-		<div class="w-full max-w-md rounded-2xl border border-line bg-header p-6 shadow-2xl shadow-black/70">
-			<div class="flex items-start gap-4">
-				<span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-500/15 text-rose-400"><i
-						class="fa-solid fa-trash"></i></span>
+	<!-- Script Modal -->
+	<div id="script-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sky-950/35 p-4 backdrop-blur-sm">
+		<div class="sky-glass w-full max-w-2xl overflow-hidden rounded-3xl">
+			<div class="flex items-center gap-3 border-b border-sky-200/80 px-6 py-4">
+				<span class="grid h-10 w-10 place-items-center rounded-xl bg-sky-100 text-sky-700"><i class="fa-solid fa-code"></i></span>
 				<div class="flex-1">
-					<h3 id="confirm-title" class="text-base font-bold">Delete account?</h3>
-					<p class="mt-1 text-sm text-zinc-500" data-i18n="del.desc">This permanently removes the selected accounts. This action
-						cannot be undone.</p>
+					<h3 class="text-base font-bold text-slate-900" data-i18n="header.getScript">Get Script</h3>
+					<p class="text-xs text-slate-500" data-i18n="script.subtitle">Loader to run on your Executor</p>
 				</div>
-				<button id="confirm-x" class="text-zinc-600 transition-colors hover:text-zinc-300"><i
-						class="fa-solid fa-xmark"></i></button>
+				<button id="script-x" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-sky-100"><i class="fa-solid fa-xmark"></i></button>
 			</div>
-			<div class="mt-6 flex justify-end gap-2">
-				<button id="confirm-cancel"
-					class="rounded-lg px-4 py-2 text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-200" data-i18n="common.cancel">Cancel</button>
-				<button id="confirm-ok"
-					class="rounded-lg bg-rose-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-600">Delete</button>
-			</div>
-		</div>
-	</div>
-
-	<div id="script-modal"
-		class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-		<div
-			class="w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-header shadow-2xl shadow-black/70 ring-1 ring-inset ring-white/5">
-			<div class="flex items-center gap-3 border-b border-line px-6 py-4">
-				<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface text-accent ring-1 ring-inset ring-line"><i
-						class="fa-solid fa-code"></i></span>
-				<div class="flex-1">
-					<h3 class="text-base font-bold leading-tight text-zinc-100" data-i18n="header.getScript">Get Script</h3>
-					<p class="text-xs text-zinc-400" data-i18n="script.subtitle">Loader to run on your Executor</p>
-				</div>
-				<button id="script-x"
-					class="grid h-8 w-8 place-items-center rounded-md text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100"><i
-						class="fa-solid fa-xmark"></i></button>
-			</div>
-
-			<div class="space-y-5 px-6 py-5">
+			<div class="space-y-4 px-6 py-5">
 				<div>
-					<label
-						class="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400"><i
-							class="fa-solid fa-desktop text-[10px]"></i><span data-i18n="script.pcName">PC Name</span></label>
-					<input id="script-pc" value="" placeholder="PC-001" spellcheck="false" maxlength="10" minlength="4"
-						autocomplete="off" autocapitalize="off" autocorrect="off" name="hkt-pc-name"
-						class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition-colors placeholder:text-zinc-600 focus:border-accent" />
-					<p id="script-pc-hint" class="mt-1.5 text-[11px] text-rose-400" style="display:none" data-i18n="script.pcHint">Must be at least 4 characters (English only)</p>
+					<label class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500" data-i18n="script.pcName">PC Name</label>
+					<input id="script-pc" value="" placeholder="PC-001" maxlength="10" minlength="4" name="hkt-pc-name"
+						class="w-full rounded-xl border border-sky-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-500" />
 				</div>
-				<div>
-					<label
-						class="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400"><i
-							class="fa-solid fa-terminal text-[10px]"></i><span data-i18n="script.label">Script</span></label>
-					<div class="overflow-hidden rounded-lg border border-line bg-zinc-950">
-						<div class="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
-							<span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
-							<span class="h-2.5 w-2.5 rounded-full bg-[#f4c15d]"></span>
-							<span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
-							<span class="ml-1.5 font-mono text-[10px] font-medium text-zinc-400">hkt.host.Luau</span>
-						</div>
-						<pre id="script-code" draggable="false"
-							class="max-h-72 select-none overflow-auto whitespace-pre p-4 font-mono text-[12px] leading-relaxed text-zinc-200"></pre>
+				<div class="overflow-hidden rounded-2xl border border-sky-200 bg-slate-950">
+					<div class="flex items-center gap-1.5 border-b border-slate-800 bg-slate-900 px-3 py-2">
+						<span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+						<span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+						<span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+						<span class="ml-1.5 font-mono text-[10px] text-slate-400">hkt.host.Luau</span>
 					</div>
+					<pre id="script-code" class="max-h-72 overflow-auto p-4 font-mono text-[12px] text-sky-100"></pre>
 				</div>
 			</div>
-
-			<div class="flex justify-end gap-2 border-t border-line px-6 py-4">
-				<button id="script-close"
-					class="rounded-lg px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-zinc-100" data-i18n="common.close">Close</button>
-				<button id="script-copy"
-					class="flex items-center gap-2 rounded-lg bg-[#f3f4f5] px-4 py-2 text-sm font-bold text-[#151719] transition-colors hover:bg-white"><i
-						class="fa-solid fa-copy text-xs"></i><span data-i18n="common.copy">Copy</span></button>
+			<div class="flex justify-end gap-2 border-t border-sky-200/80 px-6 py-4">
+				<button id="script-close" class="rounded-xl px-4 py-2 text-sm font-medium text-slate-600 hover:bg-sky-100" data-i18n="common.close">Close</button>
+				<button id="script-copy" class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold"><i class="fa-solid fa-copy text-xs"></i><span data-i18n="common.copy">Copy</span></button>
 			</div>
 		</div>
 	</div>
 
-	<div id="sel-bar"
-		class="fixed bottom-4 left-1/2 z-40 hidden max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-xl border border-line bg-header/95 px-3 py-2 shadow-xl shadow-black/60 backdrop-blur sm:bottom-6">
-		<span class="px-2 text-sm text-zinc-300"><b id="sel-count" class="text-white">0</b> <span data-i18n="sel.selected">selected</span></span>
-		<div class="h-5 w-px bg-line"></div>
-		<button id="sel-copy"
-			class="flex items-center gap-2 rounded-md border border-teal-500/40 bg-teal-500/10 px-3 py-1.5 text-sm font-medium text-teal-400 transition-colors hover:bg-teal-500/20"><i
-				class="fa-solid fa-copy text-xs"></i><span data-i18n="sel.copyAccount">Copy Account</span></button>
-		<button id="sel-share"
-			class="hidden items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-400 transition-colors hover:bg-emerald-500/20"><i
-				class="fa-solid fa-share-nodes text-xs"></i><span data-i18n="sel.share">Share</span></button>
-		<button id="sel-sheet"
-			class="hidden items-center gap-2 rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-sm font-medium text-sky-400 transition-colors hover:bg-sky-500/20"><i
-				class="fa-solid fa-table-cells text-xs"></i><span data-i18n="sel.sheet">Push to Sheet</span></button>
-		<button id="sel-delete"
-			class="flex items-center gap-2 rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-sm font-medium text-rose-400 transition-colors hover:bg-rose-500/20"><i
-				class="fa-solid fa-trash text-xs"></i><span data-i18n="sel.delete">Delete</span></button>
-		<button id="sel-clear"
-			class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:text-zinc-200"><i
-				class="fa-solid fa-xmark text-xs"></i><span data-i18n="sel.clear">Clear</span></button>
-	</div>
+	<script>
+		(function () {
+			const REQUIRED_ROLE = 'host';
+			const STORAGE_KEY = 'hkt_host_session_v1';
 
+			const loadingEl = document.getElementById('loading');
+			const gateEl = document.getElementById('hkt-gate');
+			const deniedBox = document.getElementById('gate-denied-box');
+			const headerEl = document.getElementById('app-header');
+			const mainEl = document.getElementById('app-main');
+			const footerEl = document.getElementById('app-footer');
+			const badgeEl = document.getElementById('hkt-user-badge');
+			const nameEl = document.getElementById('hkt-user-name');
+			const logoutBtn = document.getElementById('hkt-logout-btn');
+
+			function setUnlocked(session) {
+				const allowed = Boolean(session && session.authenticated && Array.isArray(session.roles) && session.roles.includes(REQUIRED_ROLE));
+				if (allowed) {
+					gateEl.classList.add('hidden');
+					headerEl.classList.remove('invisible');
+					mainEl.classList.remove('invisible');
+					footerEl.classList.remove('invisible');
+					if (badgeEl && nameEl) {
+						nameEl.textContent = session.username || 'host_user';
+						badgeEl.classList.remove('hidden');
+						badgeEl.classList.add('inline-flex');
+					}
+					if (logoutBtn) logoutBtn.classList.remove('hidden');
+					deniedBox.classList.add('hidden');
+				} else {
+					gateEl.classList.remove('hidden');
+					headerEl.classList.add('invisible');
+					mainEl.classList.add('invisible');
+					footerEl.classList.add('invisible');
+					if (session && session.authenticated) deniedBox.classList.remove('hidden');
+				}
+				loadingEl.style.opacity = '0';
+				setTimeout(() => { loadingEl.style.display = 'none'; }, 350);
+			}
+
+			async function resolveSession() {
+				const params = new URLSearchParams(window.location.search);
+				if (params.get('auth') === 'denied') {
+					sessionStorage.removeItem(STORAGE_KEY);
+					setUnlocked({ authenticated: true, roles: [] });
+					return;
+				}
+				if (params.get('auth') === 'ok' && params.get('role') === REQUIRED_ROLE) {
+					const s = { authenticated: true, username: params.get('user') || 'host_member', roles: [REQUIRED_ROLE] };
+					sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+					setUnlocked(s);
+					return;
+				}
+				try {
+					const res = await fetch('/backend/auth/session', { credentials: 'include' });
+					if (res.ok) {
+						const data = await res.json();
+						setUnlocked(data);
+						return;
+					}
+				} catch (_) { /* ใช้ local session preview เมื่อรันแบบ static */ }
+
+				try {
+					const cached = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+					setUnlocked(cached);
+				} catch (_) {
+					setUnlocked(null);
+				}
+			}
+
+			document.getElementById('gate-demo-host')?.addEventListener('click', () => {
+				const s = { authenticated: true, username: 'stayyoungforever', roles: [REQUIRED_ROLE] };
+				sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+				setUnlocked(s);
+			});
+
+			document.getElementById('gate-demo-denied')?.addEventListener('click', () => {
+				sessionStorage.removeItem(STORAGE_KEY);
+				setUnlocked({ authenticated: true, username: 'guest_user', roles: ['member'] });
+			});
+
+			logoutBtn?.addEventListener('click', async () => {
+				sessionStorage.removeItem(STORAGE_KEY);
+				try { await fetch('/backend/auth/logout', { method: 'POST', credentials: 'include' }); } catch (_) {}
+				window.location.reload();
+			});
+
+			resolveSession();
+		})();
+	</script>
 </body>
 
 </html>
